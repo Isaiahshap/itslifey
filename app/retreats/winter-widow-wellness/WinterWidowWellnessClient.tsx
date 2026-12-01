@@ -278,6 +278,59 @@ export function WinterWidowWellnessClient() {
         </div>
       </section>
 
+      <section className="wwr-guests" aria-labelledby="wwr-guests-heading">
+        <div className="wwr-shell">
+          <div className="wwr-guests__layout">
+            <div className="wwr-guests__intro">
+              <p className="wwr-eyebrow">Joining the retreat</p>
+              <h2 id="wwr-guests-heading" className="wwr-guests__title">
+                Meet our special guests
+              </h2>
+              <p className="wwr-guests__lede">
+                We&apos;re honored to welcome two women whose work centers on
+                healing, hope, and new beginnings.
+              </p>
+            </div>
+
+            <div>
+              <div className="wwr-guests__list">
+                {GUESTS.map((guest) => (
+                  <article key={guest.name} className="wwr-guest">
+                    <figure
+                      className="wwr-guest__photo reveal-media"
+                      data-reveal=""
+                    >
+                      <Image
+                        src={guest.photo}
+                        alt={guest.photoAlt}
+                        fill
+                        sizes="(max-width: 699px) 100vw, (max-width: 1099px) 46vw, 28vw"
+                        style={{ objectPosition: guest.photoPosition }}
+                      />
+                    </figure>
+                    <p className="wwr-eyebrow wwr-guest__label">Special Guest</p>
+                    <h3 className="wwr-guest__name">{guest.name}</h3>
+                    <p className="wwr-guest__organization">
+                      {guest.organization}
+                    </p>
+                    <p className="wwr-body wwr-guest__bio">{guest.bio}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="wwr-guests__cta">
+                <button
+                  type="button"
+                  className="wwr-btn"
+                  onClick={scrollToInterest}
+                >
+                  Share your interest
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section
         id="wwr-includes"
         className="wwr-includes"
@@ -374,59 +427,6 @@ export function WinterWidowWellnessClient() {
               sizes="100vw"
             />
           </figure>
-        </div>
-      </section>
-
-      <section className="wwr-guests" aria-labelledby="wwr-guests-heading">
-        <div className="wwr-shell">
-          <div className="wwr-guests__layout">
-            <div className="wwr-guests__intro">
-              <p className="wwr-eyebrow">Joining the retreat</p>
-              <h2 id="wwr-guests-heading" className="wwr-guests__title">
-                Meet our special guests
-              </h2>
-              <p className="wwr-guests__lede">
-                We&apos;re honored to welcome two women whose work centers on
-                healing, hope, and new beginnings.
-              </p>
-            </div>
-
-            <div>
-              <div className="wwr-guests__list">
-                {GUESTS.map((guest) => (
-                  <article key={guest.name} className="wwr-guest">
-                    <figure
-                      className="wwr-guest__photo reveal-media"
-                      data-reveal=""
-                    >
-                      <Image
-                        src={guest.photo}
-                        alt={guest.photoAlt}
-                        fill
-                        sizes="(max-width: 699px) 100vw, (max-width: 1099px) 46vw, 28vw"
-                        style={{ objectPosition: guest.photoPosition }}
-                      />
-                    </figure>
-                    <p className="wwr-eyebrow wwr-guest__label">Special Guest</p>
-                    <h3 className="wwr-guest__name">{guest.name}</h3>
-                    <p className="wwr-guest__organization">
-                      {guest.organization}
-                    </p>
-                    <p className="wwr-body wwr-guest__bio">{guest.bio}</p>
-                  </article>
-                ))}
-              </div>
-              <div className="wwr-guests__cta">
-                <button
-                  type="button"
-                  className="wwr-btn"
-                  onClick={scrollToInterest}
-                >
-                  Share your interest
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
