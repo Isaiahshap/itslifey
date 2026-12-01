@@ -71,9 +71,29 @@ const ROOMS = [
   {
     room: "Triple Room",
     price: "$3,499",
-    availabilityWas: "1 available",
-    availability: "Sold out",
-    soldOut: true,
+    availabilityWas: null,
+    availability: "1 available · Per person",
+    soldOut: false,
+  },
+] as const;
+
+const GUESTS = [
+  {
+    name: "Lisa Woolery",
+    organization: "The Widow’s Comeback",
+    photo: "/images/lisa.webp",
+    photoAlt:
+      "Lisa Woolery smiling, seated among autumn leaves with a copy of her book",
+    photoPosition: "center 12%",
+    bio: "Lisa Woolery is an award-winning author, widow advocate, and founder of The Widow’s Comeback. After becoming a widow in 2019, she turned her personal journey into a mission to help other widows navigate grief, rediscover themselves, and find hope, joy, and new possibilities for the future.",
+  },
+  {
+    name: "Colleen Marie",
+    organization: "Colleen Marie Healing",
+    photo: "/images/colleen.webp",
+    photoAlt: "Colleen Marie smiling with her hand resting beneath her chin",
+    photoPosition: "center",
+    bio: "Colleen Marie creates spaces for reflection, healing, and spiritual growth. Through her work, she helps individuals release what no longer serves them, honor their journey, and make room for healing and new beginnings.",
   },
 ] as const;
 
@@ -354,6 +374,59 @@ export function WinterWidowWellnessClient() {
               sizes="100vw"
             />
           </figure>
+        </div>
+      </section>
+
+      <section className="wwr-guests" aria-labelledby="wwr-guests-heading">
+        <div className="wwr-shell">
+          <div className="wwr-guests__layout">
+            <div className="wwr-guests__intro">
+              <p className="wwr-eyebrow">Joining the retreat</p>
+              <h2 id="wwr-guests-heading" className="wwr-guests__title">
+                Meet our special guests
+              </h2>
+              <p className="wwr-guests__lede">
+                We&apos;re honored to welcome two women whose work centers on
+                healing, hope, and new beginnings.
+              </p>
+            </div>
+
+            <div>
+              <div className="wwr-guests__list">
+                {GUESTS.map((guest) => (
+                  <article key={guest.name} className="wwr-guest">
+                    <figure
+                      className="wwr-guest__photo reveal-media"
+                      data-reveal=""
+                    >
+                      <Image
+                        src={guest.photo}
+                        alt={guest.photoAlt}
+                        fill
+                        sizes="(max-width: 699px) 100vw, (max-width: 1099px) 46vw, 28vw"
+                        style={{ objectPosition: guest.photoPosition }}
+                      />
+                    </figure>
+                    <p className="wwr-eyebrow wwr-guest__label">Special Guest</p>
+                    <h3 className="wwr-guest__name">{guest.name}</h3>
+                    <p className="wwr-guest__organization">
+                      {guest.organization}
+                    </p>
+                    <p className="wwr-body wwr-guest__bio">{guest.bio}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="wwr-guests__cta">
+                <button
+                  type="button"
+                  className="wwr-btn"
+                  onClick={scrollToInterest}
+                >
+                  Share your interest
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -15,9 +15,9 @@ const INTERNAL_TO = "jennifer@itslifey.com";
 const RETREAT_NAME = "Winter Widow Wellness Retreat";
 
 const ROOM_LABELS: Record<string, string> = {
-  private: "Private Room — $4,200",
-  double: "Double Room — $3,700",
-  triple: "Triple Room — $3,200",
+  private: "Private Room — $4,499 per person",
+  double: "Double Room — $3,999 per person",
+  triple: "Triple Room — $3,499 per person",
 };
 
 function trimField(v: unknown, max: number): string {

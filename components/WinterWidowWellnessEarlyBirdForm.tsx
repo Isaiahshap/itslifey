@@ -11,9 +11,9 @@ const inputClass =
 
 const ROOM_OPTIONS = [
   { value: "", label: "Not sure yet" },
-  { value: "private", label: "Private Room — $4,200" },
-  { value: "double", label: "Double Room — $3,700" },
-  { value: "triple", label: "Triple Room — $3,200" },
+  { value: "private", label: "Private Room — $4,499 per person" },
+  { value: "double", label: "Double Room — $3,999 per person" },
+  { value: "triple", label: "Triple Room — $3,499 per person" },
 ] as const;
 
 export function WinterWidowWellnessEarlyBirdForm() {
